@@ -2,6 +2,16 @@ import { Categories } from './config.js';
 
 export const ui = {
     currentEditIndex: null,
+    authModule: null,
+    expensesModule: null,
+
+    setAuthModule(auth) {
+        this.authModule = auth;
+    },
+
+    setExpensesModule(expenses) {
+        this.expensesModule = expenses;
+    },
 
     async init() {
         this.setupEventListeners();
@@ -23,8 +33,9 @@ export const ui = {
         });
 
         document.getElementById('logout-btn').addEventListener('click', async () => {
-            const { auth } = await import('./auth.js');
-            auth.logout();
+            if (this.authModule) {
+                this.authModule.logout();
+            }
         });
 
         document.getElementById('add-expense-btn').addEventListener('click', () => this.openExpenseForm());
@@ -57,8 +68,7 @@ export const ui = {
 
     async loadExpenses() {
         try {
-            const { expenses } = await import('./expenses.js');
-            await expenses.load();
+            await this.expensesModule.load();
             await this.renderExpenseList();
         } catch (error) {
             this.showError(`Failed to load expenses: ${error.message}`);
@@ -66,9 +76,8 @@ export const ui = {
     },
 
     async renderExpenseList() {
-        const { expenses } = await import('./expenses.js');
         const list = document.getElementById('expense-list');
-        const allExpenses = expenses.getAll();
+        const allExpenses = this.expensesModule.getAll();
 
         if (allExpenses.length === 0) {
             list.innerHTML = '<div class="empty-state">No expenses yet. Add one to get started.</div>';
@@ -108,9 +117,8 @@ export const ui = {
     },
 
     async editExpense(index) {
-        const { expenses } = await import('./expenses.js');
         this.currentEditIndex = index;
-        const expense = expenses.getAll()[index];
+        const expense = this.expensesModule.getAll()[index];
 
         document.getElementById('modal-title').textContent = 'Edit Expense';
         document.getElementById('btn-delete').style.display = 'block';
@@ -128,9 +136,8 @@ export const ui = {
     async handleFormSubmit(e) {
         e.preventDefault();
         const { generateId } = await import('./config.js');
-        const { expenses } = await import('./expenses.js');
 
-        const existingExpense = this.currentEditIndex !== null ? expenses.getAll()[this.currentEditIndex] : null;
+        const existingExpense = this.currentEditIndex !== null ? this.expensesModule.getAll()[this.currentEditIndex] : null;
         const expense = {
             id: existingExpense ? existingExpense.id : generateId(),
             date: document.getElementById('expense-date').value,
@@ -142,15 +149,15 @@ export const ui = {
         };
 
         try {
-            const allExpenses = expenses.getAll();
+            const allExpenses = this.expensesModule.getAll();
 
             if (this.currentEditIndex !== null) {
-                expenses.update(this.currentEditIndex, expense);
+                this.expensesModule.update(this.currentEditIndex, expense);
             } else {
-                expenses.add(expense);
+                this.expensesModule.add(expense);
             }
 
-            await expenses.save(allExpenses);
+            await this.expensesModule.save(allExpenses);
             this.renderExpenseList();
             this.showSuccess('Expense saved successfully');
             document.getElementById('expense-modal').close();
@@ -164,10 +171,9 @@ export const ui = {
         if (!confirm('Are you sure you want to delete this expense?')) return;
 
         try {
-            const { expenses } = await import('./expenses.js');
-            const allExpenses = expenses.getAll();
-            expenses.delete(this.currentEditIndex);
-            await expenses.save(allExpenses);
+            const allExpenses = this.expensesModule.getAll();
+            this.expensesModule.delete(this.currentEditIndex);
+            await this.expensesModule.save(allExpenses);
             this.renderExpenseList();
             this.showSuccess('Expense deleted successfully');
             document.getElementById('expense-modal').close();

@@ -3,6 +3,7 @@ import { GOOGLE_CLIENT_ID } from './config.js';
 export const auth = {
     accessToken: null,
     user: null,
+    showAppCallback: null,
 
     async init() {
         await this.waitForGoogleAPI();
@@ -24,6 +25,10 @@ export const auth = {
         }
     },
 
+    setShowAppCallback(callback) {
+        this.showAppCallback = callback;
+    },
+
     waitForGoogleAPI() {
         return new Promise((resolve) => {
             if (window.google && window.google.accounts) {
@@ -35,7 +40,10 @@ export const auth = {
                         resolve();
                     }
                 }, 100);
-                setTimeout(() => clearInterval(checkInterval), 5000);
+                setTimeout(() => {
+                    clearInterval(checkInterval);
+                    resolve();
+                }, 5000);
             }
         });
     },
@@ -97,10 +105,13 @@ export const auth = {
     async showApp() {
         document.getElementById('auth-container').classList.add('hidden');
         document.getElementById('app-container').classList.remove('hidden');
-        const { drive } = await import('./drive.js');
-        await drive.init();
-        drive.ensureFolderSelected();
-        const { ui } = await import('./ui.js');
-        await ui.init();
+        
+        if (this.showAppCallback) {
+            try {
+                await this.showAppCallback();
+            } catch (error) {
+                console.error('Failed to initialize app:', error);
+            }
+        }
     }
 };
