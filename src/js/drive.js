@@ -1,10 +1,15 @@
 import { LocalStorage } from './config.js';
+import { auth } from './auth.js';
 
 const DRIVE_API = 'https://www.googleapis.com/drive/v3';
 
 export const drive = {
     folderId: null,
     folderName: null,
+
+    getAuthToken() {
+        return auth.getAccessToken();
+    },
 
     async init() {
         this.folderId = localStorage.getItem(LocalStorage.FOLDER_ID);
@@ -70,8 +75,7 @@ export const drive = {
     },
 
     async findFile(fileName) {
-        const { auth } = await import('./auth.js');
-        const token = auth.getAccessToken();
+        const token = this.getAuthToken();
         const query = `name="${fileName}" and mimeType="text/csv" and trashed=false and "${this.folderId}" in parents`;
 
         try {
@@ -91,8 +95,7 @@ export const drive = {
     },
 
     async createYearlyFile(fileName) {
-        const { auth } = await import('./auth.js');
-        const token = auth.getAccessToken();
+        const token = this.getAuthToken();
         const header = 'id,date,amount,currency,multiplier,category,description\n';
 
         const metadata = {
@@ -133,8 +136,7 @@ export const drive = {
                 return [];
             }
 
-            const { auth } = await import('./auth.js');
-            const token = auth.getAccessToken();
+            const token = this.getAuthToken();
             const response = await fetch(
                 `${DRIVE_API}/files/${file.id}?alt=media`,
                 {
@@ -161,8 +163,7 @@ export const drive = {
             const file = await this.findFile(fileName);
             if (!file) throw new Error('Yearly file not found');
 
-            const { auth } = await import('./auth.js');
-            const token = auth.getAccessToken();
+            const token = this.getAuthToken();
             const response = await fetch(
                 `${DRIVE_API}/files/${file.id}?uploadType=media`,
                 {

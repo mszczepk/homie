@@ -8,15 +8,24 @@ export const auth = {
     async init() {
         await this.waitForGoogleAPI();
         
-        window.google.accounts.id.initialize({
+        const scopes = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email';
+        
+        // Initialize OAuth 2.0 code client for sign-in with scopes
+        this.codeClient = google.accounts.oauth2.initCodeClient({
             client_id: GOOGLE_CLIENT_ID,
-            callback: (response) => this.handleCredentialResponse(response)
+            scope: scopes,
+            ux_mode: 'popup',
+            callback: (response) => this.handleCodeResponse(response),
         });
 
-        window.google.accounts.id.renderButton(
-            document.getElementById('google-signin-button'),
-            { theme: 'outline', size: 'large' }
-        );
+        // Create sign-in button manually
+        const signinBtn = document.getElementById('google-signin-button');
+        if (signinBtn) {
+            signinBtn.innerHTML = '<button style="padding: 8px 24px; font-size: 16px; cursor: pointer; border: 1px solid #dadce0; border-radius: 4px; background: white;">Sign in with Google</button>';
+            signinBtn.querySelector('button').addEventListener('click', () => {
+                this.codeClient.requestCode();
+            });
+        }
 
         if (this.isAuthenticated()) {
             await this.showApp();
@@ -48,39 +57,19 @@ export const auth = {
         });
     },
 
-    handleCredentialResponse(response) {
-        this.accessToken = response.credential;
-        const decoded = this.decodeJwt(response.credential);
-        this.user = decoded;
-        localStorage.setItem('auth_token', response.credential);
-        this.showApp().catch(error => console.error('Failed to show app:', error));
-    },
-
-    decodeJwt(token) {
-        const base64Url = token.split('.')[1];
-        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-        const jsonPayload = decodeURIComponent(atob(base64).split('').map((c) => {
-            return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-        }).join(''));
-        return JSON.parse(jsonPayload);
+    handleCodeResponse(response) {
+        if (response.code) {
+            console.log('Got authorization code');
+            this.accessToken = response.code;
+            console.log('Authorization successful');
+            this.showApp().catch(error => console.error('Failed to show app:', error));
+        } else if (response.error) {
+            console.error('Authorization error:', response.error);
+        }
     },
 
     isAuthenticated() {
-        const token = localStorage.getItem('auth_token');
-        if (token) {
-            this.accessToken = token;
-            try {
-                const decoded = this.decodeJwt(token);
-                if (decoded.exp * 1000 > Date.now()) {
-                    this.user = decoded;
-                    return true;
-                }
-            } catch (e) {
-                // Invalid token
-            }
-            localStorage.removeItem('auth_token');
-        }
-        return false;
+        return !!this.accessToken;
     },
 
     getAccessToken() {
@@ -90,10 +79,8 @@ export const auth = {
     logout() {
         this.accessToken = null;
         this.user = null;
-        localStorage.removeItem('auth_token');
         localStorage.removeItem('homie_folder_id');
         localStorage.removeItem('homie_folder_name');
-        window.google.accounts.id.disableAutoSelect();
         this.showAuth();
     },
 
