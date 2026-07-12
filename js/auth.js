@@ -5,6 +5,8 @@ export const auth = {
     user: null,
 
     async init() {
+        await this.waitForGoogleAPI();
+        
         window.google.accounts.id.initialize({
             client_id: GOOGLE_CLIENT_ID,
             callback: (response) => this.handleCredentialResponse(response)
@@ -20,6 +22,22 @@ export const auth = {
         } else {
             this.showAuth();
         }
+    },
+
+    waitForGoogleAPI() {
+        return new Promise((resolve) => {
+            if (window.google && window.google.accounts) {
+                resolve();
+            } else {
+                const checkInterval = setInterval(() => {
+                    if (window.google && window.google.accounts) {
+                        clearInterval(checkInterval);
+                        resolve();
+                    }
+                }, 100);
+                setTimeout(() => clearInterval(checkInterval), 5000);
+            }
+        });
     },
 
     handleCredentialResponse(response) {

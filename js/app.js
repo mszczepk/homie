@@ -1,10 +1,21 @@
 async function main() {
     try {
-        const { auth } = await import('./auth.js');
+        console.log('Starting Homie app initialization...');
+        
+        const authModule = await import('./auth.js');
+        const { auth } = authModule;
+        
+        console.log('Auth module loaded, calling init...');
         await auth.init();
+        console.log('Auth initialized successfully');
     } catch (error) {
         console.error('Application initialization failed:', error);
+        console.error('Error details:', error.stack);
     }
 }
 
-document.addEventListener('DOMContentLoaded', main);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', main);
+} else {
+    main();
+}
