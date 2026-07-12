@@ -1,4 +1,4 @@
-import { LocalStorage } from './config.js';
+import {GOOGLE_CLIENT_ID, LocalStorage} from './config.js';
 import { auth } from './auth.js';
 
 const DRIVE_API = 'https://www.googleapis.com/drive/v3';
@@ -38,7 +38,7 @@ export const drive = {
         const redirectUri = `${origin}/oauth_callback.html`;
 
         const params = new URLSearchParams({
-            client_id: 'YOUR_GOOGLE_CLIENT_ID_HERE',
+            client_id: GOOGLE_CLIENT_ID,
             redirect_uri: redirectUri,
             response_type: 'code',
             scope: 'https://www.googleapis.com/auth/drive',
