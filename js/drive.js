@@ -93,7 +93,7 @@ export const drive = {
     async createYearlyFile(fileName) {
         const { auth } = await import('./auth.js');
         const token = auth.getAccessToken();
-        const header = 'date,amount,currency,multiplier,category,description\n';
+        const header = 'id,date,amount,currency,multiplier,category,description\n';
 
         const metadata = {
             name: fileName,

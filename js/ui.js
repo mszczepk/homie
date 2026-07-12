@@ -127,8 +127,12 @@ export const ui = {
 
     async handleFormSubmit(e) {
         e.preventDefault();
+        const { generateId } = await import('./config.js');
+        const { expenses } = await import('./expenses.js');
 
+        const existingExpense = this.currentEditIndex !== null ? expenses.getAll()[this.currentEditIndex] : null;
         const expense = {
+            id: existingExpense ? existingExpense.id : generateId(),
             date: document.getElementById('expense-date').value,
             amount: parseFloat(document.getElementById('expense-amount').value),
             currency: document.getElementById('expense-currency').value,
@@ -138,7 +142,6 @@ export const ui = {
         };
 
         try {
-            const { expenses } = await import('./expenses.js');
             const allExpenses = expenses.getAll();
 
             if (this.currentEditIndex !== null) {

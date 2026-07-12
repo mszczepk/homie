@@ -1,6 +1,6 @@
 {
-  "name": "expense-tracker",
-  "short_name": "Expenses",
+  "name": "Homie",
+  "short_name": "Homie",
   "description": "A lightweight personal expense tracker PWA",
   "start_url": "/",
   "scope": "/",

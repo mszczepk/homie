@@ -1,4 +1,4 @@
-# Expense Tracker PWA
+# Homie
 
 A lightweight personal expense tracker as a Progressive Web App (PWA). Store expenses in Google Drive using CSV format.
 

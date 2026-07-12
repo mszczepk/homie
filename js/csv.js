@@ -16,12 +16,13 @@ export const csv = {
             if (values.length < CSV_HEADERS.length) continue;
 
             const expense = {
-                date: values[0],
-                amount: parseFloat(values[1]),
-                currency: values[2],
-                multiplier: parseFloat(values[3]),
-                category: values[4],
-                description: values[5] || ''
+                id: values[0],
+                date: values[1],
+                amount: parseFloat(values[2]),
+                currency: values[3],
+                multiplier: parseFloat(values[4]),
+                category: values[5],
+                description: values[6] || ''
             };
 
             expenses.push(expense);
@@ -35,6 +36,7 @@ export const csv = {
 
         for (const expense of expenses) {
             const line = [
+                expense.id,
                 expense.date,
                 expense.amount.toFixed(2),
                 expense.currency,
