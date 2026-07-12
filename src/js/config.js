@@ -1,4 +1,4 @@
-export const GOOGLE_CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID_HERE';
+export const GOOGLE_CLIENT_ID = '816755780087-03s60bej3uqu4rm5vk3q9e6lgr7uf2vk.apps.googleusercontent.com';
 
 export const Categories = [
     'Food',
