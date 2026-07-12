@@ -22,20 +22,26 @@ A lightweight personal expense tracker as a Progressive Web App (PWA). Store exp
 ## Project Structure
 
 ```
-/index.html          - Main HTML file
-/manifest.json       - PWA manifest
-/sw.js               - Service worker
-/css/style.css       - Minimal CSS
-/js/
-  ├── app.js         - Main entry point
-  ├── auth.js        - Google authentication
-  ├── drive.js       - Google Drive integration
-  ├── csv.js         - CSV parsing and serialization
-  ├── expenses.js    - Expense data management
-  ├── ui.js          - UI interactions
-  └── config.js      - Configuration constants
-/assets/             - Icons and images
+src/
+├── index.html          - Main HTML file
+├── manifest.json       - PWA manifest
+├── sw.js               - Service worker
+├── css/style.css       - Minimal CSS
+├── js/
+│   ├── app.js          - Main entry point
+│   ├── auth.js         - Google authentication
+│   ├── drive.js        - Google Drive integration
+│   ├── csv.js          - CSV parsing and serialization
+│   ├── expenses.js     - Expense data management
+│   ├── ui.js           - UI interactions
+│   └── config.js       - Configuration constants
+└── assets/             - Icons and images
+    ├── icon.svg
+    ├── icon-192.png
+    └── icon-512.png
 ```
+
+All deployable files are in `src/`, deployed to GitHub Pages via GitHub Actions.
 
 ## Setup
 

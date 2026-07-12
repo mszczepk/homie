@@ -1,16 +1,16 @@
-const CACHE_NAME = 'expense-tracker-v1';
+const CACHE_NAME = 'homie-v1';
 const STATIC_ASSETS = [
-    '/',
-    '/index.html',
-    '/css/style.css',
-    '/js/app.js',
-    '/js/auth.js',
-    '/js/drive.js',
-    '/js/csv.js',
-    '/js/expenses.js',
-    '/js/ui.js',
-    '/js/config.js',
-    '/manifest.json'
+    './',
+    './index.html',
+    './css/style.css',
+    './js/app.js',
+    './js/auth.js',
+    './js/drive.js',
+    './js/csv.js',
+    './js/expenses.js',
+    './js/ui.js',
+    './js/config.js',
+    './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
