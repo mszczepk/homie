@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Homie</title>
+   <link rel="manifest" href="manifest.json">
+   <link rel="icon" type="image/x-icon" href="assets/icon.svg">
+   <link rel="apple-touch-icon" href="assets/icon-192.png">
+   <style>
+      .h1-icon {
+         width: 1em;
+      }
+      summary {
+         font-size: 1.5em;
+         margin-block-start: 0.83em;
+         margin-block-end: 0.83em;
+         margin-inline-start: 0;
+         margin-inline-end: 0;
+         font-weight: bold;
+      }
+
+      textarea {
+         field-sizing: content;
+         resize: none;
+         min-width: 60ch;
+      }
+   </style>
+   <script defer>
+   </script>
+</head>
+<body>
+<h1><img alt="🐖🪽" class="h1-icon" src="assets/icon.svg"/> Homie</h1>
+<details>
+   <summary>Budget</summary>
+   <form>
+      <table>
+         <tbody>
+         <tr>
+            <td><label for="budget-name">Name</label></td>
+            <td><input type="text" id="budget-name" required></td>
+         </tr>
+         <tr>
+            <td><label for="budget-currency">Currency</label></td>
+            <td><input type="text" id="budget-currency"></td>
+         </tr>
+         </tbody>
+      </table>
+      <button id="add-budget">Add</button>
+   </form>
+   <table>
+      <thead>
+         <tr>
+            <th contenteditable="true">Name</th>
+            <th>Currency</th>
+            <th>Actions</th>
+         </tr>
+      </thead>
+      <tbody>
+         <tr>
+            <td>.</td>
+            <td>.</td>
+            <td>.</td>
+         </tr>
+      </tbody>
+   </table>
+</details>
+<details>
+   <summary>User</summary>
+   <form>
+      <table>
+         <tbody>
+         <tr>
+            <td><label for="user-budget">Budget</label></td>
+            <td><input type="text" id="user-budget" required></td>
+         </tr>
+         <tr>
+            <td><label for="user-name">Name</label></td>
+            <td><input type="text" id="user-name" required></td>
+         </tr>
+         </tbody>
+      </table>
+      <button id="add-user">Add</button>
+   </form>
+   <table>
+      <thead>
+         <tr>
+            <th>Budget</th>
+            <th>Name</th>
+            <th>Actions</th>
+         </tr>
+      </thead>
+      <tbody></tbody>
+   </table>
+</details>
+<details>
+   <summary>Category</summary>
+   <form>
+      <table>
+         <tbody>
+         <tr>
+            <td><label for="category-budget">Budget</label></td>
+            <td><input type="text" id="category-budget" required></td>
+         </tr>
+         <tr>
+            <td><label for="category-name">Name</label></td>
+            <td><input type="text" id="category-name" required></td>
+         </tr>
+         <tr>
+            <td><label for="category-color">Color</label></td>
+            <td><input type="color" id="category-color" required></td>
+         </tr>
+         <tr>
+            <td><label for="category-ordinal">Ordinal</label></td>
+            <td><input type="number" id="category-ordinal" required></td>
+         </tr>
+         </tbody>
+      </table>
+      <button id="add-category">Add</button>
+   </form>
+   <table>
+      <thead>
+      <tr>
+         <th>Ordinal</th>
+         <th>Budget</th>
+         <th>Name</th>
+         <th>Color</th>
+         <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody></tbody>
+   </table>
+</details>
+<details>
+   <summary>Expenses</summary>
+   <table>
+      <thead>
+         <tr>
+            <th><label for="expense-date">Date</label></th>
+            <th><label for="expense-budget">Budget</label></th>
+            <th><label for="expense-user">User</label></th>
+            <th><label for="expense-category">Category</label></th>
+            <th><label for="expense-amount">Amount</label></th>
+            <th><label for="expense-currency">Currency</label></th>
+            <th><label for="expense-multiplier">Multiplier</label></th>
+            <th><label for="expense-description">Description</label></th>
+            <th>Actions</th>
+         </tr>
+         <tr>
+            <td><input id="expense-date" type="date" required></td>
+            <td><input id="expense-budget" type="text" required></td>
+            <td><input id="expense-user" type="text" multiple required></td>
+            <td><input id="expense-category" type="text" required></td>
+            <td><input id="expense-amount" type="text" required></td>
+            <td><input id="expense-currency" type="text" size="4" required></td>
+            <td><input id="expense-multiplier" size="2" type="text" required></td>
+            <td><textarea id="expense-description" required></textarea></td>
+            <td><button>Add</button></td>
+         </tr>
+      </thead>
+      <tbody>
+      </tbody>
+   </table>
+</details>
+</body>
