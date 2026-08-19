@@ -1,6 +1,6 @@
 export {LocalStorage};
 
-const STORAGE_PREFIX = 'homie__';
+const STORAGE_PREFIX = 'homie://';
 const PREFERENCES_KEY = `${STORAGE_PREFIX}preferences`;
 const BUDGETS_KEY = `${STORAGE_PREFIX}budgets`;
 const EXPENSES_KEY = `${STORAGE_PREFIX}expenses`;
@@ -48,6 +48,7 @@ class LocalStorage {
    getExpenses(budgetId, years) {
       return years.flatMap(year => {
          const key = `${EXPENSES_KEY}/${budgetId}/${year}`;
+         console.log('getExpenses key: ', key)
          return getJsonFromLocalStorage(key, [])
       })
    }
@@ -61,7 +62,7 @@ class LocalStorage {
 
    putExpense(expense) {
       const budgetId = expense.budgetId;
-      const year = expense.year;
+      const year = yearOf(expense);
       const expenses = this.getExpenses(budgetId, [year]);
       const index = expenses.findIndex(it => it.id === expense.id);
       if (index === -1) {
@@ -70,6 +71,11 @@ class LocalStorage {
          expenses[index] = expense;
       }
       const key = `${EXPENSES_KEY}/${budgetId}/${year}`;
+      console.log("putExpense: ", key, " -> ", expense);
       putJsonToLocalStorage(key, expenses);
    }
+}
+
+function yearOf(expense) {
+   return new Date(expense.createdAt).getUTCFullYear().toString();
 }

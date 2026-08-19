@@ -18,5 +18,59 @@
       <button data-page="expenses">Expenses</button>
       <button data-page="budgets">Budgets</button>
    </nav>
-   <main></main>
+   <main>
+      <section id="expenses-page" hidden>
+         <h1>Expenses</h1>
+         <form id="expense-form">
+            <table>
+               <tbody>
+                  <tr>
+                     <td><label for="createdAt">Date</label></td>
+                     <td><input id="createdAt" name="createdAt" type="date" required></td>
+                  </tr>
+                  <tr>
+                     <td><label for="category">Category</label></td>
+                     <td><select id="category" name="category" required></select></td>
+                  </tr>
+                  <tr>
+                     <td><label for="amount">Amount</label></td>
+                     <td><input id="amount" name="amount" type="number" step="0.01" required></td>
+                  </tr>
+                  <tr>
+                     <td><label for="description">Description</label></td>
+                     <td><textarea id="description" name="description"></textarea></td>
+                  </tr>
+                  <tr>
+                     <td><label for="currency">Currency</label></td>
+                     <td><input id="currency" name="currency" type="text"></td>
+                  </tr>
+                  <tr>
+                     <td><label for="multiplier">x</label></td>
+                     <td><input id="multiplier" name="multiplier" step="0.01" type="number"></td>
+                  </tr>
+               </tbody>
+            </table>
+            <button type="submit" id="expense-add">Add</button>
+            <button type="button" id="expense-clear">Clear</button>
+         </form>
+         <hr>
+         <table>
+            <thead>
+               <tr>
+                  <th>#</th>
+                  <th>Date</th>
+                  <td>Category</td>
+                  <td>Amount</td>
+                  <td></td>
+                  <td>Description</td>
+                  <td>Ops</td>
+               </tr>
+            </thead>
+            <tbody id="expense-list"></tbody>
+         </table>
+      </section>
+      <section id="budgets-page" hidden>
+         <h1>Budgets</h1>
+      </section>
+   </main>
 </body>

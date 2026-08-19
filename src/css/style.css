@@ -16,3 +16,18 @@ nav button.active {
    border-bottom: 2px solid black;
    font-weight: bold;
 }
+
+td > input, select, textarea {
+   font-family: inherit;
+   font-size: 100%;
+   width: 30ch;
+   padding: 0.1rem;
+   margin: 0;
+   box-sizing: border-box;
+   border: 1px solid lightgray;
+}
+
+td > textarea {
+   field-sizing: content;
+   resize: none;
+}
